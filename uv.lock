@@ -107,6 +107,56 @@ wheels = [
 ]
 
 [[package]]
+name = "dexstant"
+version = "0.1.1"
+source = { editable = "." }
+dependencies = [
+    { name = "comtypes" },
+    { name = "faster-whisper" },
+    { name = "numpy" },
+    { name = "pycaw" },
+    { name = "pywebview" },
+    { name = "sounddevice" },
+]
+
+[package.optional-dependencies]
+cuda = [
+    { name = "nvidia-cublas-cu12" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "pytest" },
+    { name = "winrt-runtime" },
+    { name = "winrt-windows-foundation" },
+    { name = "winrt-windows-foundation-collections" },
+    { name = "winrt-windows-media-speechsynthesis" },
+    { name = "winrt-windows-storage-streams" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "comtypes", specifier = ">=1.4.8" },
+    { name = "faster-whisper", specifier = ">=1.2.1" },
+    { name = "numpy", specifier = ">=1.26" },
+    { name = "nvidia-cublas-cu12", marker = "extra == 'cuda'", specifier = ">=12.4,<13" },
+    { name = "pycaw", specifier = ">=20260927" },
+    { name = "pywebview", specifier = ">=5" },
+    { name = "sounddevice", specifier = ">=0.5.6" },
+]
+provides-extras = ["cuda"]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "pytest", specifier = ">=8" },
+    { name = "winrt-runtime", specifier = ">=4.0.0" },
+    { name = "winrt-windows-foundation" },
+    { name = "winrt-windows-foundation-collections" },
+    { name = "winrt-windows-media-speechsynthesis" },
+    { name = "winrt-windows-storage-streams" },
+]
+
+[[package]]
 name = "faster-whisper"
 version = "1.2.1"
 source = { registry = "https://pypi.org/simple" }
@@ -278,56 +328,6 @@ dependencies = [
 wheels = [
     { url = "https://files.pythonhosted.org/packages/a9/3e/27039badc39a1b01628b6b40b1ff1bf4a886e6dfb2f311c483606b7c86f7/onnxruntime-1.32.0-cp312-cp312-win_amd64.whl", hash = "sha256:efe7456952c243a05a53d5b8732953625144642c2f3989094277f6217f0c0c40", size = 16698767, upload-time = "2026-11-13T11:06:22.618Z" },
     { url = "https://files.pythonhosted.org/packages/5d/e1/2ee4e15cebe7c2868e1d9ef391450db0951e6bbb2f01b2eb926722e19397/onnxruntime-1.32.0-cp312-cp312-win_arm64.whl", hash = "sha256:64d394c69d561af3efd4d4f49dcac8f11d0ce135a20701c16d53b74056cd4cf8", size = 16030610, upload-time = "2026-11-13T11:06:25.786Z" },
-]
-
-[[package]]
-name = "dexstant"
-version = "0.1.0"
-source = { editable = "." }
-dependencies = [
-    { name = "comtypes" },
-    { name = "faster-whisper" },
-    { name = "numpy" },
-    { name = "pycaw" },
-    { name = "pywebview" },
-    { name = "sounddevice" },
-]
-
-[package.optional-dependencies]
-cuda = [
-    { name = "nvidia-cublas-cu12" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "pytest" },
-    { name = "winrt-runtime" },
-    { name = "winrt-windows-foundation" },
-    { name = "winrt-windows-foundation-collections" },
-    { name = "winrt-windows-media-speechsynthesis" },
-    { name = "winrt-windows-storage-streams" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "comtypes", specifier = ">=1.4.8" },
-    { name = "faster-whisper", specifier = ">=1.2.1" },
-    { name = "numpy", specifier = ">=1.26" },
-    { name = "nvidia-cublas-cu12", marker = "extra == 'cuda'", specifier = ">=12.4,<13" },
-    { name = "pycaw", specifier = ">=20260927" },
-    { name = "pywebview", specifier = ">=5" },
-    { name = "sounddevice", specifier = ">=0.5.6" },
-]
-provides-extras = ["cuda"]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "pytest", specifier = ">=8" },
-    { name = "winrt-runtime", specifier = ">=4.0.0" },
-    { name = "winrt-windows-foundation" },
-    { name = "winrt-windows-foundation-collections" },
-    { name = "winrt-windows-media-speechsynthesis" },
-    { name = "winrt-windows-storage-streams" },
 ]
 
 [[package]]
