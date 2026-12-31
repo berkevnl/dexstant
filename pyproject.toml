@@ -1,6 +1,6 @@
 [project]
 name = "dexstant"
-version = "0.1.1"
+version = "0.1.2"
 description = "Brings your AI models together in one Windows app and turns them into assistants that see your screen, control your apps, and run your routines, by voice or text."
 readme = "README.md"
 license = "MIT"
