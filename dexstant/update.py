@@ -35,6 +35,11 @@ def folder() -> Path:
     return Path(os.environ.get("LOCALAPPDATA", "")) / "Dexstant" / "guncelleme"
 
 
+def from_winget() -> bool:
+    """Winget ile mi kuruldu? Winget bağlantıdan açar, gerçek exe WinGet/Packages altındadır. Exe'yi biz değiştirirsek winget onu bozulmuş sayar."""
+    return "winget" in (part.lower() for part in Path(sys.executable).resolve().parts)
+
+
 def number(tag) -> tuple[int, ...]:
     """v0.2.0 -> (0, 2, 0). Başka biçimdeki etiket boş döner, güncelleme sayılmaz."""
     m = re.fullmatch(r"v?(\d{1,6})\.(\d{1,6})(?:\.(\d{1,6}))?", str(tag).strip())
@@ -156,8 +161,8 @@ class Updater:
         self.new, self.lock = None, threading.Lock()
 
     def look(self):
-        """Açılışta bir kez. Kaynaktan çalışırken bakılmaz: değiştirilecek exe yoktur."""
-        if not getattr(sys, "frozen", False):
+        """Açılışta bir kez. Kaynaktan çalışırken bakılmaz: değiştirilecek exe yoktur. Winget kopyasını winget günceller."""
+        if not getattr(sys, "frozen", False) or from_winget():
             return
         clean()
         self.new = check()

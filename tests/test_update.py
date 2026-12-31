@@ -139,3 +139,11 @@ def test_reasons_are_translated():
             assert all(dil.say(t) != t for t in (update.CUT, update.BAD, update.DEAD, update.STUCK))
     finally:
         dil.use("tr")
+
+
+@pytest.mark.parametrize("place, looks", [("Microsoft/WinGet/Packages/berkevnl.Dexstant_x/Dexstant.exe", False), ("Winget denemeleri/Dexstant.exe", True)])
+def test_a_winget_copy_is_left_to_winget(updater, monkeypatch, tmp_path, place, looks):
+    """Exe'yi biz değiştirirsek winget onu bozulmuş sayar ve güncellemez."""
+    monkeypatch.setattr(sys, "executable", str(tmp_path / place))
+    updater.look()
+    assert bool(updater.told) is looks
