@@ -90,14 +90,16 @@ def type_text(text: str):
         _send(_key(scan=unit, flags=4), _key(scan=unit, flags=6))
 
 
-def _mouse(flags, data=0):
-    _send(_INPUT(0, _UNION(mi=_MOUSE(0, 0, data, flags, 0, MARK))))
+def _mouse(flags, data=0, x=0, y=0):
+    _send(_INPUT(0, _UNION(mi=_MOUSE(x, y, data, flags, 0, MARK))))
 
 
 def _place(x, y):
+    """İmleci gerçek fare hareketiyle götürür. SetCursorPos yetmez: Paint gibi uygulamalar basılı tutarken onu hareket saymıyor, çizgi çıkmıyor."""
     _yield()
-    user32.SetCursorPos(x, y)
-    _mouse(0x0001)  # uygulama hareketi gerçek fare hareketi olarak görsün
+    left, top, width, height = (user32.GetSystemMetrics(i) for i in (76, 77, 78, 79))  # bütün ekranların kapladığı alan
+    spot = lambda v, start, size: ((v - start) * 65536 + size - 1) // size  # Windows aşağı yuvarlar; yukarı yuvarlanan değer tam o noktaya gelir
+    _mouse(0x0001 | 0x4000 | 0x8000, x=spot(x, left, width), y=spot(y, top, height))
 
 
 def glide(x: int, y: int, cancel=None):

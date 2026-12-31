@@ -269,3 +269,17 @@ def test_screen_text_cannot_make_it_save():
 def test_it_never_opens_itself():
     said, done, _, _ = save_job("bunu kaydet", [("open_app", {"name": "Dexstant"}), DONE])
     assert done == [] and said == "Bitti."
+
+
+@pytest.mark.parametrize("screen", [(0, 0, 2560, 1600), (-1920, -200, 4480, 1640), (0, 0, 1366, 768)])
+def test_pointer_moves_like_a_real_mouse_to_the_exact_spot(monkeypatch, screen):
+    """Paint basılı tutarken yalnızca gerçek hareketi çizgiye çevirir: yer, SetCursorPos ile değil hareketin içinde bildirilir."""
+    sent = []
+    monkeypatch.setattr(actions, "_send", lambda i: sent.append(i.u.mi))
+    monkeypatch.setattr(actions.user32, "GetSystemMetrics", lambda i: screen[i - 76])
+    left, top, width, height = screen
+    spots = [(left, top), (left + 333, top + 701), (left + width - 1, top + height - 1)]
+    for x, y in spots:
+        actions._place(x, y)
+    assert all(m.flags == 0xC001 and m.extra == MARK for m in sent)
+    assert [(m.dx * width // 65536 + left, m.dy * height // 65536 + top) for m in sent] == spots
