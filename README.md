@@ -37,6 +37,10 @@
 
 ---
 
+<p align="center">
+  <img src="docs/images/demo.en.gif" alt="Real recording at 2x speed: asked to open Paint and draw a big smiley face, Dexstant opens Paint and draws it with the mouse." width="100%">
+</p>
+
 **Say what you want done and watch it happen on your screen.** Pick a model you already use, then talk or type. The model decides each step; Dexstant shows it the screen, clicks, types, opens apps, runs your routines on time and tells you when the work is done.
 
 Dexstant is not an AI model itself. It is the layer between your models and your computer.

@@ -37,6 +37,10 @@
 
 ---
 
+<p align="center">
+  <img src="images/demo.fr.gif" alt="Enregistrement réel en vitesse 2x : on lui demande d'ouvrir Paint et de dessiner un grand smiley ; Dexstant ouvre Paint et le dessine à la souris." width="100%">
+</p>
+
 **Dites ce que vous voulez et regardez-le se faire à l'écran.** Choisissez un modèle que vous utilisez déjà, puis parlez ou écrivez. Le modèle décide de chaque étape ; Dexstant lui montre l'écran, clique, écrit, ouvre les applications, exécute vos routines à l'heure et vous prévient quand c'est fini.
 
 Dexstant n'est pas lui-même un modèle d'IA. C'est la couche entre vos modèles et votre ordinateur.

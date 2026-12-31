@@ -37,6 +37,10 @@
 
 ---
 
+<p align="center">
+  <img src="images/demo.de.gif" alt="Echte Aufnahme in 2-facher Geschwindigkeit: Dexstant soll Paint öffnen und einen großen Smiley zeichnen, öffnet Paint und zeichnet ihn mit der Maus." width="100%">
+</p>
+
 **Sagen Sie, was erledigt werden soll, und sehen Sie auf dem Bildschirm dabei zu.** Wählen Sie ein Modell, das Sie schon nutzen, und sprechen oder tippen Sie. Das Modell entscheidet über jeden Schritt; Dexstant zeigt ihm den Bildschirm, klickt, tippt, öffnet Apps, erledigt Ihre Routinen pünktlich und meldet sich, wenn alles fertig ist.
 
 Dexstant selbst ist kein KI-Modell. Es ist die Schicht zwischen Ihren Modellen und Ihrem Computer.

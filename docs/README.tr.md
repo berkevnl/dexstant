@@ -37,6 +37,10 @@
 
 ---
 
+<p align="center">
+  <img src="images/demo.tr.gif" alt="Gerçek kayıt, 2 kat hızlı: Paint'i açıp büyük bir gülen yüz çizmesi istenen Dexstant, Paint'i açıyor ve yüzü fareyle çiziyor." width="100%">
+</p>
+
 **Ne istediğinizi söyleyin, ekranınızda yapılışını izleyin.** Zaten kullandığınız bir modeli seçin, sonra konuşun ya da yazın. Her adıma model karar verir; Dexstant ona ekranı gösterir, tıklar, yazar, uygulama açar, rutinlerinizi zamanında yapar ve iş bitince haber verir.
 
 Dexstant kendisi bir yapay zekâ modeli değildir. Modelleriniz ile bilgisayarınız arasındaki katmandır.

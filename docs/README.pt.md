@@ -37,6 +37,10 @@
 
 ---
 
+<p align="center">
+  <img src="images/demo.pt.gif" alt="Gravação real em velocidade 2x: pede-se para abrir o Paint e desenhar um grande rosto sorridente; o Dexstant abre o Paint e o desenha com o mouse." width="100%">
+</p>
+
 **Diga o que você quer e veja acontecer na sua tela.** Escolha um modelo que você já usa e fale ou escreva. O modelo decide cada passo; o Dexstant mostra a tela a ele, clica, digita, abre aplicativos, executa suas rotinas na hora certa e avisa quando termina.
 
 O Dexstant não é um modelo de IA. É a camada entre os seus modelos e o seu computador.
