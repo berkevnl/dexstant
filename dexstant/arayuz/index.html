@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Dexstant</title>
+<link rel="stylesheet" href="semboller.css">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body data-state="loading">
+<svg hidden>
+  <symbol id="i-mic" viewBox="0 0 20 20"><rect x="7.25" y="2.5" width="5.5" height="9.5" rx="2.75"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5"/></symbol>
+  <symbol id="i-konus" viewBox="0 0 20 20"><path d="M3.700 7.400v5.200M7.900 3.400v13.200M12.100 5.800v8.400M16.300 8.200v3.600"/></symbol>
+  <symbol id="i-send" viewBox="0 0 20 20"><path d="M10 16V4M5 9l5-5 5 5"/></symbol>
+  <symbol id="i-yap" viewBox="0 0 20 20"><path d="M7 5l8 5-8 5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 20 20"><rect x="5.5" y="5.5" width="9" height="9" rx="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 20 20"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></symbol>
+  <symbol id="i-back" viewBox="0 0 20 20"><path d="M12 4.5L6.5 10l5.5 5.5"/></symbol>
+  <symbol id="i-ayar" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-silgi" viewBox="0 0 24 24"><path d="M7 21l-4.3-4.3a1.7 1.7 0 0 1 0-2.4L13.3 3.7a1.7 1.7 0 0 1 2.4 0l5.6 5.6a1.7 1.7 0 0 1 0 2.4L12 21M22 21H7M5.5 11.5l8.5 8.5"/></symbol>
+  <symbol id="i-kopya" viewBox="0 0 20 20"><path d="M7.5 7.5h8v8h-8zM12.5 7.5v-3h-8v8h3"/></symbol>
+  <symbol id="i-kalem" viewBox="0 0 20 20"><path d="M12.8 4.2l3 3M4 16l.7-3.4 8.6-8.6a1.4 1.4 0 0 1 2 0l.7.7a1.4 1.4 0 0 1 0 2L7.4 15.3z"/></symbol>
+  <symbol id="i-cop" viewBox="0 0 20 20"><path d="M4 6h12M8 6V4h4v2M5.5 6l.7 10h7.6l.7-10M8.5 9v4M11.5 9v4"/></symbol>
+  <symbol id="i-indir" viewBox="0 0 20 20"><path d="M10 3.5v9M6 9l4 4 4-4M4 16.500h12"/></symbol>
+  <symbol id="i-down" viewBox="0 0 20 20"><path d="M5.5 8l4.5 4.5L14.5 8"/></symbol>
+</svg>
+
+<header class="pywebview-drag-region">
+  <button id="back"><svg><use href="#i-back"/></svg>Geri</button>
+  <button id="ayar" aria-label="Ayarlar" title="Ayarlar" aria-expanded="false"><svg><use href="#i-ayar"/></svg></button>
+  <button id="guncelle" hidden><svg><use href="#i-indir"/></svg><span></span></button>
+  <button id="sil" aria-label="Ekrandaki çizimleri sil" title="Ekrandaki çizimleri sil" hidden><svg><use href="#i-silgi"/></svg></button>
+  <span id="marka" aria-hidden="true"><img src="logo.svg" alt="" width="24" height="24">DEXSTANT<small id="surum"></small></span>
+  <button id="min" class="pencere" aria-label="Simge durumuna küçült"><svg viewBox="0 0 10 10"><path d="M0 5h10"/></svg></button>
+  <button id="close" class="pencere" aria-label="Tepsiye gizle" title="Tepsiye gizle"><svg viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10"/></svg></button>
+</header>
+
+<div id="sahne">
+  <main id="konusma">
+    <div id="log" aria-live="polite">
+      <div id="bos">
+        <div id="selam">
+          <svg id="isaret" viewBox="8.500 8 48.500 48" aria-hidden="true">
+            <path class="halka" d="M17 11H30.5A21 21 0 0 1 30.5 53H17A4.5 4.5 0 0 1 12.5 48.5V15.5A4.5 4.5 0 0 1 17 11Z"/>
+            <path class="d" d="M17 11H30.5A21 21 0 0 1 30.5 53H17A4.5 4.5 0 0 1 12.5 48.5V15.5A4.5 4.5 0 0 1 17 11Z"/>
+            <g id="isaret-ok"><path transform="translate(31.72 32) scale(1.12)" d="M-9 -7.5L9.5 0L-9 7.5L-5 0Z"/></g>
+          </svg>
+          <h1>Ne yapmak istersiniz?</h1>
+        </div>
+        <div id="ana"></div>
+        <p id="kisayol"></p>
+        <p id="ac-kapa"></p>
+      </div>
+    </div>
+
+    <section id="dock">
+      <div id="onay" inert>
+        <button id="no">Hayır</button>
+        <button id="yes">Evet, yap</button>
+      </div>
+      <p id="status" role="status">Hazırlanıyor</p>
+      <div id="menu" class="acilir" role="menu" aria-label="Model seç" hidden></div>
+      <form id="form">
+        <input id="text" autocomplete="off" spellcheck="false" aria-label="Komut" placeholder="Bir şey isteyin">
+        <button id="model" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu"><i id="model-logo"></i><span class="ad"><span class="ust"><b id="model-name">Model seç</b><em id="az" hidden>!</em></span><small id="model-full"></small></span><svg><use href="#i-down"/></svg></button>
+        <span class="uc">
+        <button id="go" aria-label="Gönder"><svg class="gonder"><use href="#i-send"/></svg><svg class="dur"><use href="#i-stop"/></svg></button>
+        <button id="mic" type="button" aria-label="Tıklayıp konuşun" title="Tıklayıp konuşun" disabled><svg><use href="#i-konus"/></svg></button>
+        </span>
+      </form>
+    </section>
+  </main>
+
+  <main id="models" inert>
+    <h1>Ayarlar</h1>
+    <div id="bolumler" role="tablist" aria-label="Ayarlar">
+      <button type="button" role="tab" data-ac="genel" aria-controls="b-genel">Genel</button>
+      <button type="button" role="tab" data-ac="ses" aria-controls="b-ses">Ses</button>
+      <button type="button" role="tab" data-ac="isler" aria-controls="b-isler">İşler</button>
+      <button type="button" role="tab" data-ac="talimat" aria-controls="b-talimat">Talimatlar</button>
+      <button type="button" role="tab" data-ac="modeller" aria-controls="b-modeller">Modeller</button>
+    </div>
+    <section id="b-genel" role="tabpanel">
+      <div class="secim-satiri"><span>Dil</span><div class="dil-sec"></div></div>
+      <div class="secim-satiri"><span>Tema</span><div class="bolme" id="tema"></div></div>
+      <div class="ayar"><button id="ask" class="acma" role="switch" aria-checked="false"><span>Önemli adımlardan önce sor</span><i></i></button>
+      <p id="ask-note">Örneğin silme, gönderme, satın alma ya da yükleme</p></div>
+      <div class="ayar"><button id="web" class="acma" role="switch" aria-checked="false"><span>Model internette arayabilsin</span><i></i></button>
+      <p id="web-not">ChatGPT, Claude ve Gemini API ile çalışır. API anahtarında arama ücreti eklenebilir.</p></div>
+      <div class="ayar" id="acilis" hidden><button class="acma" role="switch" aria-checked="false"><span>Windows açılınca Dexstant da başlasın</span><i></i></button>
+      <p>Zamanlanmış işler yalnızca Dexstant açıkken yapılır.</p></div>
+      <details class="kat" id="kat-tuslar"><summary><span>Kısayollar</span><svg><use href="#i-down"/></svg></summary>
+      <div class="secim-satiri"><span id="tus-1">Dinlemeyi aç, kapat</span><button type="button" class="tus-sec" data-tus="talk" aria-describedby="tus-1"></button></div>
+      <div class="secim-satiri"><span id="tus-2">Bu pencereyi aç, kapat</span><button type="button" class="tus-sec" data-tus="window" aria-describedby="tus-2"></button></div>
+      <div class="secim-satiri"><span id="tus-3">Mikrofonu aç, kapat</span><button type="button" class="tus-sec" data-tus="mute" aria-describedby="tus-3"></button></div>
+      <p id="tus-not" role="status"></p>
+      <button id="tus-sifirla" type="button" hidden>Varsayılan kısayollara dön</button>
+      </details>
+    </section>
+    <section id="b-ses" role="tabpanel">
+      <div class="ayar"><button id="wake" class="acma" role="switch" aria-checked="true" disabled><span id="wake-ad"></span><i></i></button>
+      <p id="voice-note">Hazırlanıyor</p></div>
+      <div class="ayar"><label class="soz"><span>Seslenme sözü</span><input id="soz" maxlength="30" autocomplete="off" spellcheck="false" placeholder="Kendi sözünüz" aria-describedby="soz-not"></label>
+      <p id="soz-not" role="status"></p></div>
+      <div class="ayar" id="tanima"><button id="yalniz" class="acma" role="switch" aria-checked="false" aria-describedby="yalniz-not"><span>Yalnızca benim sesimi dinle</span><i></i></button>
+      <p id="yalniz-not"></p>
+      <div id="tanit">
+        <div id="iz" aria-hidden="true"></div>
+        <div class="secim-satiri" id="tanit-mik-satir"><span>Mikrofon</span><div class="dil-sec" id="tanit-mik"></div><button id="tanit-dene" type="button">Dene</button></div>
+        <div id="tanit-oku" hidden>
+          <div id="tanit-sayac" role="progressbar" aria-label="Okunan cümleler" aria-valuemin="0" aria-valuemax="5"><i></i><i></i><i></i><i></i><i></i></div>
+          <p id="tanit-cumle" aria-live="polite"></p>
+          <div id="tanit-duzey" aria-hidden="true"><i></i></div>
+        </div>
+        <p id="tanit-not" role="status"></p>
+        <div id="izler" aria-hidden="true"></div>
+        <div id="tanit-dugmeler"><button id="tanit-basla" type="button"></button><button id="tanit-sil" type="button" hidden>Kayıtlı sesi sil</button></div>
+      </div></div>
+      <div class="secim-satiri"><span>Mikrofon</span><div class="dil-sec" id="mik-sec"></div></div>
+      <div class="secim-satiri"><span>Mikrofonu dene</span><div id="duzey" role="meter" aria-label="Mikrofon düzeyi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><i></i></div><button id="dene" type="button">Dene</button></div>
+      <div class="secim-satiri" id="kart" hidden><span>Ekran kartıyla dinle<small id="kart-not" role="status"></small></span><button id="kart-dugme" type="button">İndir</button></div>
+      <details class="kat" id="kat-ses"><summary><span>Dinleme ayarları</span><svg><use href="#i-down"/></svg></summary>
+      <div class="secim-satiri"><span>Hassasiyet<small id="ses-sense">Mikrofonun sesinizi ne kadar kolay algılayacağı. Gürültülü yerde düşük, kısık sesle konuşuyorsanız yüksek seçin.</small></span><div class="bolme" data-ses="sense"></div></div>
+      <div class="secim-satiri"><span>Duraklama payı<small id="ses-pause">Susmanızdan ne kadar sonra komutun bitmiş sayılacağı. Sözünüz yarıda kesiliyorsa uzun seçin.</small></span><div class="bolme" data-ses="pause"></div></div>
+      <div class="secim-satiri"><span>Dinleme sesi<small id="ses-chime">Dinleme başlayınca çalan kısa ses. Seçince örneği duyulur.</small></span><div class="bolme" data-ses="chime"></div></div>
+      <button id="win-ses" type="button">Windows ses ayarlarını aç</button>
+      </details>
+    </section>
+    <section id="b-talimat" role="tabpanel">
+      <p id="ta-not">Dexstant her işe başlamadan önce burada yazanları okur ve bunlara uyar.</p>
+      <textarea id="ta-kutu" readonly rows="11" maxlength="4000" spellcheck="false" aria-label="Talimatlar" aria-describedby="ta-not"></textarea>
+      <div id="ta-alt"><span id="ta-durum" role="status"></span><span id="ta-sayi"></span></div>
+    </section>
+    <section id="b-isler" role="tabpanel">
+      <div id="is-ust"><div class="bolme" id="is-sec"></div><div class="is-arac" id="ge-temizle"></div></div>
+      <div id="is-kayitli">
+      <p id="is-yok">Bir işi yaptırdıktan sonra “bunu kayıtlı işlerime ekle” deyin. İş burada görünür, komutunu söyleyince ya da yazınca yeniden yapılır.</p>
+      <ul id="is-liste"></ul>
+      </div>
+      <div id="is-zaman" hidden>
+      <button type="button" id="za-yeni">Yeni iş zamanla</button>
+      <p id="za-yok">Zamanlanmış iş ya da hatırlatma yok. Buradan ekleyin ya da “her sabah 9’da haberleri özetle” deyin.</p>
+      <ul id="za-liste"></ul>
+      </div>
+      <div id="is-gecmis" hidden>
+      <p id="ge-yok">Dexstant’ın yaptığı işler ve sonuçları burada görünür; sohbetler kaydedilmez. Kayıtlar 30 gün, yalnızca bu bilgisayarda durur.</p>
+      <ul id="ge-liste"></ul>
+      </div>
+    </section>
+    <section id="b-modeller" role="tabpanel">
+    <div class="ayar"><button id="gecis" class="acma" role="switch" aria-checked="true" aria-describedby="gecis-not"><span>Kullanım hakkı dolunca başka modelle sürsün</span><i></i></button>
+    <p id="gecis-not">Sırayla bağlı hesaplarınız, ücretsiz modeller ve yerel model denenir. Sohbetiniz ve pencerenin görüntüsü o modele de iletilir. Ücretli API anahtarı için önce sorulur.</p></div>
+    <div id="secenekler">
+      <h2>Bulutta</h2>
+      <div id="cloud"></div>
+      <div id="sesli">
+        <h2>Sesli yanıt</h2>
+        <div id="speech"></div>
+        <p>Sesli komutlarınızın cevabı okunur. ElevenLabs seçiliyken okunan metin bu hizmete gönderilir ve kullanım hakkınızdan düşer.</p>
+      </div>
+      <h2>Yerelde</h2>
+      <div id="local"></div>
+      <div id="others" hidden></div>
+      <button id="more" class="daha" aria-expanded="false" aria-controls="others" hidden><span></span><svg><use href="#i-down"/></svg></button>
+      <div id="local-voice"></div>
+      <p id="hw"></p>
+    </div>
+    </section>
+  </main>
+</div>
+
+<main id="karsilama" hidden>
+  <section id="anlat">
+    <img src="logo.svg" alt="" width="52" height="52">
+    <div class="adim" data-adim="1">
+      <h1>Hoş geldiniz</h1>
+      <p>Dexstant, seçtiğiniz yapay zekâ ile bilgisayarınız arasında aracıdır. ChatGPT, Gemini gibi bir bulut modeli bağlayın ya da yerel model kullanın. Kararları model verir; Dexstant tıklar, yazar, siz izlersiniz.</p>
+      <div class="dil-sec"></div>
+    </div>
+    <div class="adim" data-adim="2">
+      <h1>Bir model bağlayın</h1>
+      <p>İşlerinizde kararları bu model verecek. İstediğiniz zaman değiştirebilirsiniz.</p>
+      <p>Yazdıklarınız, söyledikleriniz, işle ilgili dosya adları ve üzerinde çalışılan pencerenin görüntüsü buluttaki modellere iletilir. Yerel modelde bilgisayarınızda kalır.</p>
+      <p>Sesiniz her zaman bilgisayarınızda yazıya çevrilir, ses kaydınız gönderilmez.</p>
+      <p id="bag-durum" role="status"></p>
+    </div>
+    <div class="adim" data-adim="3">
+      <h1>Sesinizi tanıtın</h1>
+      <p>Beş kısa cümle okuyun. Dexstant bundan sonra yalnızca sizin sesinize yanıt verir; televizyonu ve başkalarını dinlemez.</p>
+      <p>Ses kaydınız saklanmaz. Yalnızca sesinizin sayısal izi bu bilgisayarda durur, hiçbir yere gönderilmez.</p>
+    </div>
+    <div class="adim" data-adim="4">
+      <h1>Şimdi deneyin</h1>
+      <p>Yandaki adımları uygulayarak Dexstant’ı çalıştırın ve kullanmayı öğrenin.</p>
+    </div>
+    <footer>
+      <button id="onceki">Geri</button>
+      <button id="sonraki">Başla</button>
+    </footer>
+  </section>
+
+  <section id="goster">
+    <div class="adim" data-adim="1" aria-hidden="true">
+      <div id="ekran" data-is="">
+        <div id="kap" data-hal="bekle"><span class="cubuk5"><i></i><i></i><i></i><i></i><i></i></span><span class="nokta3"><i></i><i></i><i></i></span><b id="kap-yazi"></b><span class="tus"><svg class="k-ses" viewBox="0 0 30 30"><path d="M8.700 12.400v5.200M12.900 8.400v13.200M17.100 10.800v8.400M21.300 13.200v3.600" stroke-width="1.9"/></svg><i class="k-dur"></i></span></div>
+        <div class="dosya"><i></i><span>Fotoğraflar</span></div>
+        <div class="dosya"><i id="hedef-dosya"></i><span>Ders notları</span></div>
+        <div class="dosya"><i></i><span>Projeler</span></div>
+        <div class="uyg" data-uyg="notlar"><p>Ders notları</p><s></s><u></u><u></u><u></u><u></u><u></u></div>
+        <div class="uyg" data-uyg="muzik"><p>Müzik</p><div class="kapak"></div><div class="ilerleme"><i></i></div><div class="cal" id="hedef-cal"><svg viewBox="0 0 20 20"><path class="c-cal" d="M7 4.5v11l9-5.5z"/><path class="c-dur" d="M6 4.5h3v11H6zM11.5 4.5h3v11h-3z"/></svg></div></div>
+        <div class="uyg" data-uyg="yazi"><p>Not Defteri</p><nav><span>Dosya</span><span class="kaydet">Kaydet<svg viewBox="0 0 110 60"><ellipse cx="55" cy="30" rx="49" ry="24" pathLength="1"/></svg><em>Burada</em></span></nav><div class="satir"><span id="yazilan"></span></div></div>
+        <svg id="imlec" viewBox="0 0 24 24"><path d="M4 3l15.5 7.2-6.6 2.3-2.6 6.6z"/></svg>
+      </div>
+    </div>
+    <div class="adim" data-adim="2" id="bagla"></div>
+    <div class="adim" data-adim="3" id="tanit-yer"></div>
+    <ul class="adim" data-adim="4" id="dersler">
+      <li data-ders="hotkey"><div class="tuslar" id="tuslar"></div><p id="ders-kisayol">Dinlemeyi açar ve kapatır. Üstteki göstergeden izleyin.</p></li>
+      <li data-ders="wake"><strong>Seslenme sözü</strong><input id="ders-soz" maxlength="30" autocomplete="off" spellcheck="false" placeholder="Kendi sözünüz" aria-label="Seslenme sözü" aria-describedby="ders-ses"><p id="ders-ses" role="status"></p></li>
+      <li data-ders="stop"><strong>“Dur”</strong><p>Dinlemeyi kapatır. İş sürerken Esc tuşu da durdurur.</p></li>
+      <li class="bilgi"><img src="logo.svg" alt="" width="30" height="30"><p id="ders-tepsi">Pencereyi kapatınca sistem tepsisinde çalışmayı sürdürür. Simgesine tıklayınca yeniden açılır.</p></li>
+    </ul>
+  </section>
+</main>
+<script src="semboller.js"></script>
+<script src="diller.js"></script>
+<script src="dil.js"></script>
+<script src="arayuz.js"></script>
+<script src="selam.js"></script>
+<script src="tanitim.js"></script>
+</body>
+</html>

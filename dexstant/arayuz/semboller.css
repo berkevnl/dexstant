@@ -1,0 +1,32 @@
+:root { --cik: cubic-bezier(.23, 1, .32, 1); --gel: cubic-bezier(.77, 0, .175, 1); --kay: cubic-bezier(.32, .72, 0, 1); }
+/* İşe özel küçük hareketler, yalnızca iş sürerken */
+.is * { transform-box: fill-box; transform-origin: center; animation: 1.1s var(--gel) infinite alternate; }
+.is .h-bas { animation-name: bas; animation-duration: .45s; transform-origin: 0 0; }
+.is .h-yan { animation-name: yan; animation-duration: .45s; }
+.is .h-uza { animation-name: uza; animation-duration: .8s; transform-origin: left; }
+.is .gec { animation-delay: .2s; }
+.is .h-in { animation-name: in; animation-duration: .4s; }
+.is .h-kay { animation-name: kaydir; animation-duration: .7s; }
+.is .h-cik { animation-name: cik; animation-duration: .6s; }
+.is .h-sur { animation-name: sur; animation-duration: .8s; }
+.is .h-don { animation: don 1.6s linear infinite; transform-origin: bottom; }
+.is .h-ara { animation: ara 1.4s linear infinite; }
+.is .h-gec { animation-name: gec; animation-duration: .7s; }
+.is .h-bak { animation-name: bak; animation-duration: .8s; }
+.is circle[class^="n"] { fill: currentColor; stroke: none; animation: yan .6s ease infinite alternate; }
+.is .n2 { animation-delay: .2s !important; }
+.is .n3 { animation-delay: .4s !important; }
+.is .h-ciz { stroke-dasharray: 1; animation-name: ciz; }
+@keyframes ciz { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes sur { from { transform: translate(-5px, 5px); } }
+@keyframes don { to { transform: rotate(360deg); } }
+@keyframes bas { to { transform: scale(.86); } }
+@keyframes yan { from { opacity: 1; } to { opacity: .2; } }
+@keyframes uza { from { transform: scaleX(.5); } }
+@keyframes in { to { transform: translateY(2px); } }
+@keyframes kaydir { to { transform: translateY(5px); } }
+@keyframes cik { from { transform: translate(-1.5px, 1.5px); } to { transform: translate(1px, -1px); } }
+@keyframes ara { 0%, 100% { transform: translate(-1px, 0); } 25% { transform: translate(0, -1px); } 50% { transform: translate(1px, 0); } 75% { transform: translate(0, 1px); } }
+@keyframes gec { from { transform: translate(1.5px, -1.5px); } }
+@keyframes bak { from { transform: translateX(-2.5px); } to { transform: translateX(2.5px); } }
+@media (prefers-reduced-motion: reduce) { .is *, .is .h-ara, .is .h-don { animation: yan .9s ease infinite alternate; } }
